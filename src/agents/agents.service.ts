@@ -29,7 +29,7 @@ export class AgentsService {
     }
 
     const baseUrl = (this.config.get<string>('OPENAI_BASE_URL') ??
-      'https://api.openai.com/v1').replace(/\\/$/, '');
+      'https://api.openai.com/v1').replace(/\/$/, '');
     const model = this.config.get<string>('OPENAI_MODEL') ?? 'gpt-4.1-mini';
     const configuredTimeout = Number(this.config.get<string>('OPENAI_TIMEOUT_MS') ?? 30000);
     const timeoutMs = Number.isFinite(configuredTimeout) && configuredTimeout > 0
